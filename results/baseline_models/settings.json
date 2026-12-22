@@ -1,0 +1,238 @@
+{
+  "run_at": "2026-12-22T11:41:43",
+  "notebook": "machine_learning/Juliana_Baseline_Model.ipynb",
+  "data_file": "data\\processed\\metropt3_cleaned_before_split.parquet",
+  "rows_in_data_file": 1516948,
+  "features": [
+    "onload_time_share_1h",
+    "compressor_starts_1h",
+    "oil_temp_mean_1h",
+    "tp3_min_1h",
+    "tp3_drain_rate_60m",
+    "tp3_fill_rate_60m",
+    "dryer_abn_share_60m",
+    "filter_abn_share_60m"
+  ],
+  "state_column": "DV_eletric",
+  "split": {
+    "train": [
+      "2020-02-01 00:00:00",
+      "2020-03-01 00:00:00"
+    ],
+    "validation": [
+      "2020-03-01 00:00:00",
+      "2020-04-12 00:00:00"
+    ],
+    "test_from": "2020-04-12 00:00:00"
+  },
+  "rows": {
+    "train": 171996,
+    "validation": 257961,
+    "test": 872446
+  },
+  "unreported_days": [
+    "2020-03-12",
+    "2020-03-27",
+    "2020-03-28",
+    "2020-03-29",
+    "2020-04-12",
+    "2020-05-10",
+    "2020-05-13",
+    "2020-05-20"
+  ],
+  "reference": {
+    "weekly_ref_days": 28,
+    "min_ref_rows": 5000,
+    "min_std": {
+      "dryer_abn_share_60m": 0.05,
+      "filter_abn_share_60m": 0.05
+    },
+    "pca_variance_kept": 0.9,
+    "buffer_before_h": 72.0,
+    "buffer_after_without_maintenance_h": 24.0
+  },
+  "alarm_rule": {
+    "persistence_min": 15,
+    "episode_gap_h": 1.0,
+    "false_alarm_budget_per_week": 1
+  },
+  "evaluation": {
+    "detect_before_h": 24.0,
+    "min_lead_h": 2,
+    "evaluable_failures": [
+      2,
+      3,
+      4
+    ]
+  },
+  "chosen_k": {
+    "z-score static": 20.0,
+    "z-score weekly": 15.0,
+    "PCA static": 15.0,
+    "PCA weekly": 10.0,
+    "load share": 0.4,
+    "z-score weekly + buffer": 15.0,
+    "z-score weekly + buffer, robust": 50.0,
+    "z-score weekly + buffer, no state split": 15.0,
+    "PCA weekly + buffer": 10.0,
+    "z-score static, robust": 50.0,
+    "z-score static, no state split": 25.0
+  },
+  "k_grids": {
+    "z-score static": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "z-score weekly": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "PCA static": [
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      15,
+      20
+    ],
+    "PCA weekly": [
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      15,
+      20
+    ],
+    "load share": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "z-score weekly + buffer": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "z-score weekly + buffer, robust": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "z-score weekly + buffer, no state split": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "PCA weekly + buffer": [
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      15,
+      20
+    ],
+    "z-score static, robust": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "z-score static, no state split": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ]
+  }
+}
