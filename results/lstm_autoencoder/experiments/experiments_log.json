@@ -1,0 +1,579 @@
+{
+  "run": "Juliana_LSTM_Experiments.ipynb",
+  "torch": "2.16.0+cpu",
+  "experiments": {
+    "E1": {
+      "config": {
+        "exp_id": "E1",
+        "description": "E1 reproduced (saved weights)",
+        "inputs": "minute",
+        "digital": [],
+        "split": "A",
+        "seed": 42,
+        "window": 60,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "TP2_mean",
+        "TP3_mean",
+        "H1_mean",
+        "DV_pressure_mean",
+        "Oil_temperature_mean",
+        "Motor_current_mean",
+        "DV_pressure_max",
+        "Motor_current_max"
+      ],
+      "passthrough": [],
+      "persist_steps": 15,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-02-24"
+        ],
+        "stop": [
+          "2020-02-24",
+          "2020-03-01"
+        ],
+        "val": [
+          "2020-03-01",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 27691,
+        "stop": 6263,
+        "val": 43504,
+        "scored": 227333
+      },
+      "epochs_run": 41,
+      "best_epoch": 36,
+      "best_holdout_loss": 0.10264922678470612,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 26.2
+    },
+    "E1-s43": {
+      "config": {
+        "exp_id": "E1-s43",
+        "description": "E1, seed 43",
+        "inputs": "minute",
+        "digital": [],
+        "split": "A",
+        "seed": 43,
+        "window": 60,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "TP2_mean",
+        "TP3_mean",
+        "H1_mean",
+        "DV_pressure_mean",
+        "Oil_temperature_mean",
+        "Motor_current_mean",
+        "DV_pressure_max",
+        "Motor_current_max"
+      ],
+      "passthrough": [],
+      "persist_steps": 15,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-02-24"
+        ],
+        "stop": [
+          "2020-02-24",
+          "2020-03-01"
+        ],
+        "val": [
+          "2020-03-01",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 27691,
+        "stop": 6263,
+        "val": 43504,
+        "scored": 227333
+      },
+      "epochs_run": 39,
+      "best_epoch": 34,
+      "best_holdout_loss": 0.11064846813678741,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 26.8
+    },
+    "E1-s44": {
+      "config": {
+        "exp_id": "E1-s44",
+        "description": "E1, seed 44",
+        "inputs": "minute",
+        "digital": [],
+        "split": "A",
+        "seed": 44,
+        "window": 60,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "TP2_mean",
+        "TP3_mean",
+        "H1_mean",
+        "DV_pressure_mean",
+        "Oil_temperature_mean",
+        "Motor_current_mean",
+        "DV_pressure_max",
+        "Motor_current_max"
+      ],
+      "passthrough": [],
+      "persist_steps": 15,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-02-24"
+        ],
+        "stop": [
+          "2020-02-24",
+          "2020-03-01"
+        ],
+        "val": [
+          "2020-03-01",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 27691,
+        "stop": 6263,
+        "val": 43504,
+        "scored": 227333
+      },
+      "epochs_run": 50,
+      "best_epoch": 46,
+      "best_holdout_loss": 0.094943106174469,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 25.4
+    },
+    "E3": {
+      "config": {
+        "exp_id": "E3",
+        "description": "E1 + 5 digital signals",
+        "inputs": "minute",
+        "digital": [
+          "DV_eletric",
+          "LPS",
+          "Pressure_switch",
+          "Oil_level",
+          "Caudal_impulses"
+        ],
+        "split": "A",
+        "seed": 42,
+        "window": 60,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "TP2_mean",
+        "TP3_mean",
+        "H1_mean",
+        "DV_pressure_mean",
+        "Oil_temperature_mean",
+        "Motor_current_mean",
+        "DV_pressure_max",
+        "Motor_current_max",
+        "DV_eletric_share",
+        "LPS_share",
+        "Pressure_switch_share",
+        "Oil_level_share",
+        "Caudal_impulses_share"
+      ],
+      "passthrough": [
+        "DV_eletric_share",
+        "LPS_share",
+        "Pressure_switch_share",
+        "Oil_level_share",
+        "Caudal_impulses_share"
+      ],
+      "persist_steps": 15,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-02-24"
+        ],
+        "stop": [
+          "2020-02-24",
+          "2020-03-01"
+        ],
+        "val": [
+          "2020-03-01",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 27691,
+        "stop": 6263,
+        "val": 43504,
+        "scored": 227333
+      },
+      "epochs_run": 35,
+      "best_epoch": 30,
+      "best_holdout_loss": 0.06970222294330597,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 26.3
+    },
+    "E7": {
+      "config": {
+        "exp_id": "E7",
+        "description": "cycle descriptors, 10-min bins, 12 h window",
+        "inputs": "bins",
+        "digital": [],
+        "split": "A",
+        "seed": 42,
+        "window": 72,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "load_share",
+        "load_starts",
+        "TP3_mean",
+        "TP3_min",
+        "TP3_drop_rate",
+        "TP3_rise_rate",
+        "Motor_current_mean",
+        "Oil_temperature_mean",
+        "DV_pressure_max",
+        "gap_h"
+      ],
+      "passthrough": [
+        "gap_h"
+      ],
+      "persist_steps": 2,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-02-24"
+        ],
+        "stop": [
+          "2020-02-24",
+          "2020-03-01"
+        ],
+        "val": [
+          "2020-03-01",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 2826,
+        "stop": 573,
+        "val": 4473,
+        "scored": 24053
+      },
+      "epochs_run": 29,
+      "best_epoch": 24,
+      "best_holdout_loss": 0.8191928267478943,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 3.7
+    },
+    "E7-s43": {
+      "config": {
+        "exp_id": "E7-s43",
+        "description": "E7, seed 43",
+        "inputs": "bins",
+        "digital": [],
+        "split": "A",
+        "seed": 43,
+        "window": 72,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "load_share",
+        "load_starts",
+        "TP3_mean",
+        "TP3_min",
+        "TP3_drop_rate",
+        "TP3_rise_rate",
+        "Motor_current_mean",
+        "Oil_temperature_mean",
+        "DV_pressure_max",
+        "gap_h"
+      ],
+      "passthrough": [
+        "gap_h"
+      ],
+      "persist_steps": 2,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-02-24"
+        ],
+        "stop": [
+          "2020-02-24",
+          "2020-03-01"
+        ],
+        "val": [
+          "2020-03-01",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 2826,
+        "stop": 573,
+        "val": 4473,
+        "scored": 24053
+      },
+      "epochs_run": 36,
+      "best_epoch": 31,
+      "best_holdout_loss": 0.8160107731819153,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 3.5
+    },
+    "E7-s44": {
+      "config": {
+        "exp_id": "E7-s44",
+        "description": "E7, seed 44",
+        "inputs": "bins",
+        "digital": [],
+        "split": "A",
+        "seed": 44,
+        "window": 72,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "load_share",
+        "load_starts",
+        "TP3_mean",
+        "TP3_min",
+        "TP3_drop_rate",
+        "TP3_rise_rate",
+        "Motor_current_mean",
+        "Oil_temperature_mean",
+        "DV_pressure_max",
+        "gap_h"
+      ],
+      "passthrough": [
+        "gap_h"
+      ],
+      "persist_steps": 2,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-02-24"
+        ],
+        "stop": [
+          "2020-02-24",
+          "2020-03-01"
+        ],
+        "val": [
+          "2020-03-01",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 2826,
+        "stop": 573,
+        "val": 4473,
+        "scored": 24053
+      },
+      "epochs_run": 46,
+      "best_epoch": 41,
+      "best_holdout_loss": 0.8183189630508423,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 3.7
+    },
+    "E1-B": {
+      "config": {
+        "exp_id": "E1-B",
+        "description": "E1 on split B",
+        "inputs": "minute",
+        "digital": [],
+        "split": "B",
+        "seed": 42,
+        "window": 60,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "TP2_mean",
+        "TP3_mean",
+        "H1_mean",
+        "DV_pressure_mean",
+        "Oil_temperature_mean",
+        "Motor_current_mean",
+        "DV_pressure_max",
+        "Motor_current_max"
+      ],
+      "passthrough": [],
+      "persist_steps": 15,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-03-14"
+        ],
+        "stop": [
+          "2020-03-14",
+          "2020-03-21"
+        ],
+        "val": [
+          "2020-03-21",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 47473,
+        "stop": 7604,
+        "val": 22323,
+        "scored": 227333
+      },
+      "epochs_run": 25,
+      "best_epoch": 20,
+      "best_holdout_loss": 0.10269667953252792,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 24.8
+    },
+    "E7-B": {
+      "config": {
+        "exp_id": "E7-B",
+        "description": "E7 on split B",
+        "inputs": "bins",
+        "digital": [],
+        "split": "B",
+        "seed": 42,
+        "window": 72,
+        "hidden": 64,
+        "latent": 16,
+        "batch": 64,
+        "lr": 0.001,
+        "epochs": 50,
+        "patience": 5,
+        "clip": 5.0,
+        "persist_min": 15,
+        "ewma_halflife_min": 15.0,
+        "exclude_unreported": true
+      },
+      "features": [
+        "load_share",
+        "load_starts",
+        "TP3_mean",
+        "TP3_min",
+        "TP3_drop_rate",
+        "TP3_rise_rate",
+        "Motor_current_mean",
+        "Oil_temperature_mean",
+        "DV_pressure_max",
+        "gap_h"
+      ],
+      "passthrough": [
+        "gap_h"
+      ],
+      "persist_steps": 2,
+      "split_dates": {
+        "train": [
+          "2020-02-01",
+          "2020-03-14"
+        ],
+        "stop": [
+          "2020-03-14",
+          "2020-03-21"
+        ],
+        "val": [
+          "2020-03-21",
+          "2020-04-12"
+        ],
+        "test_start": "2020-04-12"
+      },
+      "windows": {
+        "train": 4850,
+        "stop": 739,
+        "val": 2284,
+        "scored": 24053
+      },
+      "epochs_run": 31,
+      "best_epoch": 26,
+      "best_holdout_loss": 0.6487861275672913,
+      "reused_weights": true,
+      "torch": "2.16.0+cpu",
+      "seconds": 4.1
+    }
+  }
+}

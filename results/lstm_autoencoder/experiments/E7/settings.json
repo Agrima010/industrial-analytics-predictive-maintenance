@@ -1,0 +1,64 @@
+{
+  "config": {
+    "exp_id": "E7",
+    "description": "cycle descriptors, 10-min bins, 12 h window",
+    "inputs": "bins",
+    "digital": [],
+    "split": "A",
+    "seed": 42,
+    "window": 72,
+    "hidden": 64,
+    "latent": 16,
+    "batch": 64,
+    "lr": 0.001,
+    "epochs": 50,
+    "patience": 5,
+    "clip": 5.0,
+    "persist_min": 15,
+    "ewma_halflife_min": 15.0,
+    "exclude_unreported": true
+  },
+  "features": [
+    "load_share",
+    "load_starts",
+    "TP3_mean",
+    "TP3_min",
+    "TP3_drop_rate",
+    "TP3_rise_rate",
+    "Motor_current_mean",
+    "Oil_temperature_mean",
+    "DV_pressure_max",
+    "gap_h"
+  ],
+  "passthrough": [
+    "gap_h"
+  ],
+  "persist_steps": 2,
+  "split_dates": {
+    "train": [
+      "2020-02-01",
+      "2020-02-24"
+    ],
+    "stop": [
+      "2020-02-24",
+      "2020-03-01"
+    ],
+    "val": [
+      "2020-03-01",
+      "2020-04-12"
+    ],
+    "test_start": "2020-04-12"
+  },
+  "windows": {
+    "train": 2826,
+    "stop": 573,
+    "val": 4473,
+    "scored": 24053
+  },
+  "epochs_run": 29,
+  "best_epoch": 24,
+  "best_holdout_loss": 0.8191928267478943,
+  "reused_weights": true,
+  "torch": "2.16.0+cpu",
+  "seconds": 3.7
+}
