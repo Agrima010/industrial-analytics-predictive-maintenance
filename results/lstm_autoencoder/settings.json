@@ -1,0 +1,120 @@
+{
+  "run_at": "2026-12-23T12:15:53",
+  "notebook": "machine_learning/Juliana_LSTM_Autoencoder.ipynb",
+  "data_file": "data\\processed\\metropt3_cleaned_before_split.parquet",
+  "torch": "2.16.0+cpu",
+  "seed": 42,
+  "inputs": [
+    "TP2_mean",
+    "TP3_mean",
+    "H1_mean",
+    "DV_pressure_mean",
+    "Oil_temperature_mean",
+    "Motor_current_mean",
+    "DV_pressure_max",
+    "Motor_current_max"
+  ],
+  "minute_aggregation": {
+    "mean": [
+      "TP2",
+      "TP3",
+      "H1",
+      "DV_pressure",
+      "Oil_temperature",
+      "Motor_current"
+    ],
+    "max": [
+      "DV_pressure",
+      "Motor_current"
+    ],
+    "min_rows_per_minute": 4,
+    "frozen_minutes": "invalid"
+  },
+  "scaling": {
+    "type": "z-score on training minutes",
+    "clip": 5.0
+  },
+  "split": {
+    "train": [
+      "2020-02-01 00:00:00",
+      "2020-02-24 00:00:00"
+    ],
+    "early_stopping": [
+      "2020-02-24 00:00:00",
+      "2020-03-01 00:00:00"
+    ],
+    "validation": [
+      "2020-03-01 00:00:00",
+      "2020-04-12 00:00:00"
+    ],
+    "test_from": "2020-04-12 00:00:00"
+  },
+  "windows": {
+    "length_min": 60,
+    "train_stride_min": 1,
+    "score_stride_min": 1,
+    "counts": {
+      "training": 27691,
+      "early stopping": 6263,
+      "validation": 43504,
+      "test": 145549
+    }
+  },
+  "model": {
+    "hidden": 64,
+    "latent": 16,
+    "layers": 1,
+    "parameters": 41496
+  },
+  "training": {
+    "batch": 64,
+    "lr": 0.001,
+    "max_epochs": 50,
+    "patience": 5,
+    "best_epoch": 36,
+    "epochs_run": 41
+  },
+  "drift_normalisation": {
+    "ref_days": 28,
+    "buffer_before_h": 72,
+    "post_no_maintenance_h": 24,
+    "min_ref_scores": 4320,
+    "ref_not_before": "2020-02-24 00:00:00"
+  },
+  "alarm_rule": {
+    "persistence_min": 15,
+    "episode_gap_h": 1,
+    "false_alarm_budget_per_week": 1
+  },
+  "evaluation": {
+    "detect_before_h": 24,
+    "min_lead_h": 2,
+    "evaluable_this_model": [
+      2,
+      3,
+      4
+    ],
+    "evaluable_used_for_comparison": [
+      2,
+      3,
+      4
+    ]
+  },
+  "secondary_ground_truth": {
+    "source": "Davari et al. (2021), IEEE DSAA, Table II",
+    "rows": 21,
+    "incidents_after_merging": 16,
+    "used_for": "sensitivity analysis only (section 12.7)"
+  },
+  "threshold_quantile_levels": [
+    0.9,
+    0.99999,
+    60
+  ],
+  "chosen_threshold": {
+    "LSTM-AE static (E1)": 3.8977046621430085,
+    "LSTM-AE drift-normalised (E1b)": 4.048434363643951,
+    "LSTM-AE median over time (E6)": 1.697479310577536,
+    "LSTM-AE last 5 min (E6)": 7.765538842541629
+  }
+}
